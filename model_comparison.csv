@@ -1,0 +1,3 @@
+Algoritma,Tipe Input,Gower Silhouette Score
+K-Prototypes (Utama),Numerik (Scaled) + Kategorik Asli,0.26524174
+K-Medoids + Jarak Gower (Alternatif),Matriks Jarak Gower (Campuran),0.23186497
