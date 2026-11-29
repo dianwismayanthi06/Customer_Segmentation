@@ -16,9 +16,9 @@ def load_data():
     comp = pd.read_csv("model_comparison.csv")
     
     persona_map = {
-        0: "Cluster 0: Basic Non-Internet Loyalists",
-        1: "Cluster 1: High-Risk Fiber Month-to-Month",
-        2: "Cluster 2: Premium Long-Term Champions"
+        0: "Cluster 0: Pelanggan Reguler (Non-Internet)",
+        1: "Cluster 1: Pelanggan Baru Rentan Churn",
+        2: "Cluster 2: Pelanggan Loyal Jangka Panjang"
     }
     df["Segment"] = df["Cluster"].map(persona_map)
     return df, comp
@@ -27,9 +27,9 @@ df, df_comp = load_data()
 
 # Palet warna konsisten untuk setiap segmen
 COLOR_MAP = {
-    "Cluster 0: Basic Non-Internet Loyalists": "#4682B4",     # SteelBlue
-    "Cluster 1: High-Risk Fiber Month-to-Month": "#DC143C",   # Crimson (High Risk)
-    "Cluster 2: Premium Long-Term Champions": "#6A5ACD"       # SlateBlue/Purple (VIP)
+    "Cluster 0: Pelanggan Reguler (Non-Internet)": "#4682B4",     # SteelBlue
+    "Cluster 1: Pelanggan Baru Rentan Churn": "#DC143C",   # Crimson (High Risk)
+    "Cluster 2: Pelanggan Loyal Jangka Panjang": "#6A5ACD"       # SlateBlue/Purple (VIP)
 }
 
 # 3. Sidebar Filter
@@ -140,21 +140,21 @@ with tab1:
     
     with p1:
         st.info(
-            "**Cluster 0: Basic Non-Internet Loyalists**\n\n"
+            "**Cluster 0: Pelanggan Reguler (Non-Internet)**\n\n"
             "- **Profil:** Tenure ~29 bln, tagihan rendah ($25.6/bln), tanpa layanan internet, bayar via *Mailed check*.\n"
             "- **Risiko Churn:** Rendah (11.2%).\n"
-            "- **Strategi:** *Cross-selling* paket internet entry-level (DSL) dengan harga promo ringan dan edukasi migrasi ke tagihan digital."
+            "- **Strategi:** *Cross-selling* paket internet entry-level (DSL) dengan harga promo ringan dan edukasi peralihan ke tagihan digital."
         )
     with p2:
         st.error(
-            "**Cluster 1: High-Risk Fiber Month-to-Month**\n\n"
+            "**Cluster 1: Pelanggan Baru Rentan Churn**\n\n"
             "- **Profil:** Pelanggan baru (~15 bln), pengguna *Fiber optic* bertarif tinggi ($74.4/bln), kontrak bulanan, tanpa *TechSupport*.\n"
             "- **Risiko Churn:** **Sangat Tinggi (46.3%)** — prioritas utama retensi.\n"
-            "- **Strategi:** Tawarkan diskon migrasi ke kontrak 1 tahun, bundling gratis *TechSupport* 3 bulan pertama, dan insentif *auto-pay*."
+            "- **Strategi:** Tawarkan diskon peralihan ke kontrak 1 tahun, bundling gratis *TechSupport* 3 bulan pertama, dan insentif *auto-pay*."
         )
     with p3:
         st.success(
-            "**Cluster 2: Premium Long-Term Champions**\n\n"
+            "**Cluster 2: Pelanggan Loyal Jangka Panjang**\n\n"
             "- **Profil:** Pelanggan lama (~60 bln), tagihan & CLV tertinggi ($89.6/bln; total >$5.300), kontrak 2 tahun, auto-transfer & aktif *TechSupport*.\n"
             "- **Risiko Churn:** Rendah (14.3%).\n"
             "- **Strategi:** Pertahankan dengan program loyalitas VIP, prioritas layanan teknis, dan penawaran *upgrade* perangkat/kecepatan."
@@ -212,8 +212,8 @@ with tab3:
     st.subheader("Perbandingan Metode K-Based Clustering pada Data Campuran")
     st.markdown(
         "Dataset Telco Customer Churn terdiri dari kombinasi **3 variabel numerik** (`tenure`, `MonthlyCharges`, `TotalCharges`) "
-        "dan **6 variabel kategorik**. Sesuai kaidah tipe data pada metode *k-based clustering*:\n"
-        "- **K-Means** hanya sesuai untuk data numerik murni, sedangkan **K-Modes** hanya memproses data kategorik.\n"
+        "dan **6 variabel kategorik**. Sesuai tipe data pada metode *k-based clustering*:\n"
+        "- **K-Means** hanya sesuai untuk data numerik, sedangkan **K-Modes** hanya memproses data kategorik.\n"
         "- Untuk data campuran, metode utama yang digunakan adalah **K-Prototypes**, dibandingkan dengan alternatif **K-Medoids berbasis matriks jarak Gower**."
     )
     
